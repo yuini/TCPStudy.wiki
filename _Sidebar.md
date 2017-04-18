@@ -1,6 +1,4 @@
 * [[Home]]
 
-* [[test]]
+## * [[test]]
   * [[teste]]
-
-[[teest]]
