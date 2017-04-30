@@ -21,3 +21,7 @@ Finally make web page using Spring Boot / HTML5 / JavaScript
   * Class / Interface
   * Inheritance / Initialize
   * Exception Handling
+
+## 2017. 04. 30
+* Java
+  * Inheritance
