@@ -4,7 +4,7 @@
   1. [[Empty]]
 ****
 * [[Java]]
-  1. [[Empty]]
+  1. [[Inheritance]]
 ****
 * [[JavaScript]]
   1. [[Empty]]
