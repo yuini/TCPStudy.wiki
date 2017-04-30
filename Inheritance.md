@@ -68,7 +68,25 @@ Method A2 override in B
 Java의 모든 클래스는 Object 클래스를 암묵적으로 상속하고 있으며, Object에는 클래스의 기본적인 기능들이 정의되어 있다. 그 중, 자주 재정의되어 사용되는 메소드들로 `equals()` `hashCode()` `toString()` 이 있다.
 
 ## 3.1. boolean equals(Object obj)
+메소드를 호출하는 객체와, 파라미터로 받은 객체의 value를 비교하여, 동일여부를 반환한다
 
+`==`와의 차이점은, `==`는 객체의 주소값을 비교하여 판단하고, equals는 value를 비교한다는 점이다.
+
+```java
+public class A {
+ public static void main(String[] args) {
+  Integer A = new Integer(10);
+  Integer B = new Integer(10);
+  System.out.println(A.equals(B));
+  System.out.println(A==B);
+ }
+}
+```
+<pre><code>
+true
+false
+</pre></code>
+A와 B는 각각 10의 Integer 객체이다. equals는 값을 비교하기 때문에 true를 반환, ==는 주소값을 비교하기 때문에 false를 반환하는 점을 볼 수 있다.
 ## 3.2. int hashCode()
-
+호출한 객체의 hashcode를 반환하는 메소드이다.
 ## 3.3. String toString()
