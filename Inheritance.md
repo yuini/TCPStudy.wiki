@@ -68,3 +68,7 @@ Method A2 override in B
 Java의 모든 클래스는 Object 클래스를 암묵적으로 상속하고 있으며, Object에는 클래스의 기본적인 기능들이 정의되어 있다. 그 중, 자주 재정의되어 사용되는 메소드들로 `equals()` `hashCode()` `toString()` 이 있다.
 
 ## 3.1. boolean equals(Object obj)
+
+## 3.2. int hashCode()
+
+## 3.3. String toString()
