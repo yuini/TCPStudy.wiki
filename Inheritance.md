@@ -88,5 +88,91 @@ false
 </pre></code>
 A와 B는 각각 10의 Integer 객체이다. equals는 값을 비교하기 때문에 true를 반환, ==는 주소값을 비교하기 때문에 false를 반환하는 점을 볼 수 있다.
 ## 3.2. int hashCode()
-호출한 객체의 hashcode를 반환하는 메소드이다.
+호출한 객체의 hash값을 반환하는 메소드이다.
+```java
+public class A {
+ public static void main(String[] args) {
+  Integer A = new Integer(10);
+  Integer B = new Integer(10);
+  System.out.println(A.hashCode());
+  System.out.println(B.hashCode());
+ }
+}
+```
+<pre><code>
+64578
+64578
+</pre></code>
+
+### 3.2.1. Arrays.hashCode()
+Arrays클래스의 hashCode메소드는 이렇다.
+```java
+public class Arrays {
+ public static int hashCode(Object a[]) {
+  if(a == null)
+   return 0;
+  int result = 1;
+  for(Object element : a)
+   result = 31 * result + (element == null ? 0 : element.hashCode());
+  return result;
+ }
+}
+```
+타 기본 클래스 (String, Integer ... ) 의 hashCode() 메소드도 위와 비슷하게 구성되어 있다.
+눈여겨 볼 부분은 hash값 연산에 곱해지는 상수 31, 재정의되지 않은 대부분의 hashCode() 연산에는 상수 31이 사용되고 있다.
+
+### 3.2.2. 31
+31이 소수이기 때문에 사용한다. 
+
+조금 더 자세히 설명하면, 짝수를 택했을 경우, 곱셈의 결과가 오버플로우 된다면 이 값이 유실되기 때문이다. 2^n을 곱하는것은 비트의 이동을 의미하기 때문이다. 31이라는 값에 어떤 특별한 이유가 있지는 않지만 (2^n-1 이 되는 소수중 적절하다 생각한 값이 아닐까 싶다) 관례적으로 사용한다. 31을 사용함으로써 얻는 이점은, 비트이동과 뺄셈으로 곱셈을 대체할 수 있다는 것이다.
+
+`reference. Effective Java (Joshua Bloch)`
+
+### 3.2.3. 규약
+hashCode() 메소드를 override할때 유의해야 할 사항
+```
+1. equals()로 비교한 두 객체가 같다면(return true), hashCode()도 같은 값을 반환한다.
+2. hashCode()의 값이 같다고 equals()의 값이 항상 같지는 않다.
+3. equals()로 비교한 두 객체가 달라도(return false), hashCode()값도 다르진 않다.
+   하지만, 성능을 위해서는 다른 값이 출력되는 것이 좋다.
+```
 ## 3.3. String toString()
+클래스의 내용을 문자열(String)으로 반환해준다.
+
+```java
+public class Object {
+ public String toString() {
+  return getClass().getName() + "@" + Integer.toHexString(hashCode());
+ }
+}
+```
+위 코드는 Object 클래스의 toString() 메소드이다. 보는바와 같이, override 되지않은 toString은 단순히 클래스의 이름과, hashcode값만을 반환한다. 따라서, 구현하는 클래스의 성격에 잘 맞도록 override해 주어야 한다.
+
+String 클래스의 toString()
+```java
+public class String {
+ public String toString() {
+  return this
+ }
+}
+```
+이런식으로
+
+```java
+public class A {
+ public static void main(String[] args) {
+  Object A = new Object();
+  Integer B = new Integer(3);
+  String C = new String("ABC);
+  
+  System.out.println(A.toString());
+  System.out.println(B.toString());
+  System.out.println(C.toString());
+ }
+}
+```
+<pre><code>
+java.lang.Object@659e0bfd
+3
+ABC
+</pre></code>
