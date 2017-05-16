@@ -5,6 +5,7 @@
 ****
 * [[Java]]
   1. [[Inheritance]]
+  2. [[Thread]]
 ****
 * [[JavaScript]]
   1. [[Empty]]
