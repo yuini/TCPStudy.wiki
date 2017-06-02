@@ -147,3 +147,5 @@ Thread Instance가 `start`Method의 호출을 통해 실행될 수 있는 상태
 
 ## 4.4. Dead
 `run`Method의 실행이 완료되어, `run`Method를 빠져나오면, 그 Thread는 Dead상태가 된다. 이때, 할당받은 메모리나 Thread에 관련된 정보가 모두 사라져서, 다시 Runnable상태로 돌아가지 못한다.
+
+# 5. 동기화
