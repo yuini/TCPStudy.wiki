@@ -9,33 +9,141 @@ Program, Process, Thread의 차이
 Thread를 이용함으로써, 작업을 병렬적으로 처리할 수 있게 된다.
 
 # 2. 사용
-Java에서는 `Thread`Class를 상속, `run`Method를 오버라이드한 뒤, `start`Method를 호출하여 Thread를 생성한다.
+
+## 2.1. 클래스
+`Thread`Class를 상속, `run`Method를 Override한 뒤, `start`Method를 호출하여 Thread를 생성한다.
 ```java
 public class ThreadTest extends Thread {
- private int id;
- 
- public ThreadTest(int id){
-  this.id = id;
- }
+	private int id;
+	
+	public ThreadTest(int id){
+		this.id = id;
+	}
+	
+	@Override
+	public void run() {
+		// TODO Auto-generated method stub
+		System.out.println("Thread Number" + id + "Start");
+		System.out.println("Thread Number" + id + "End");
+	}
+	
+	
+	public static void main(String[] args) {
+		
+		System.out.println("Main Start");
+		
+		for(int i=0; i<10;i++){
+			ThreadTest test = new ThreadTest(i);
+			test.start();
+		}
+		
+		System.out.println("Main End");
+	}
 
- public void run(){
-  System.out.println("Thread Number" + id + "Start");
-  System.out.println("Thread Number" + id + "End");
- }
-
- public static void main(String[] args){
-  System.out.println("Main Start");
-
-  for(int i=0; i<10; i++){
-   ThreadTest test = new ThreadTest(i);
-   test.start();
-  }
-
-  System.out.println("Main End");
- }
 }
 ```
 
 ```
 Main Start
+Thread Number2Start
+Thread Number1Start
+Thread Number1End
+Thread Number0Start
+Thread Number3Start
+Thread Number2End
+Thread Number4Start
+Thread Number4End
+Thread Number3End
+Main End
+Thread Number5Start
+Thread Number0End
+Thread Number6Start
+Thread Number6End
+Thread Number5End
+Thread Number7Start
+Thread Number9Start
+Thread Number8Start
+Thread Number9End
+Thread Number7End
+Thread Number8End
 ```
+
+## 2.2. 인터페이스
+`Thread` Method를 상속해서 구현을 하면, 다른 메소드를 상속할 수 없게 된다는 약점이 있다. 그런 약점을 위해, `Runnable` Interface가 존재한다. 사용법은 동일. `Runnable` Interface를 구현, `run` Method를 Override한다.
+
+```java
+public class ThreadTest implements Runnable {
+
+	private int id;
+	
+	public ThreadTest(int id){
+		this.id = id;
+	}
+	
+	@Override
+	public void run() {
+		// TODO Auto-generated method stub
+		System.out.println("Thread Number" + id + "Start");
+		System.out.println("Thread Number" + id + "End");
+	}
+	
+	public static void main(String[] args) {
+		System.out.println("Main Start");
+		
+		for(int i=0; i<10; i++){
+			ThreadTest test = new ThreadTest(i);
+			Thread tr = new Thread(test);
+			tr.start();
+		}
+		
+		System.out.println("Main End");
+	}
+	
+}
+```
+
+```
+Main Start
+Thread Number0Start
+Thread Number1Start
+Thread Number2Start
+Thread Number0End
+Thread Number3Start
+Thread Number2End
+Thread Number1End
+Thread Number3End
+Thread Number4Start
+Thread Number4End
+Thread Number5Start
+Thread Number5End
+Thread Number7Start
+Thread Number6Start
+Main End
+Thread Number7End
+Thread Number8Start
+Thread Number6End
+Thread Number8End
+Thread Number9Start
+Thread Number9End
+```
+
+# 3. Thread & Runnable
+`Thread`Class, `Runnable`Interface 둘 다 `run`Method를 Override 해서 thread를 생성하는데 사용한다는 공통점이 있다. 하지만 약간의 차이점이 있는데, `Thread`를 상속한 클래스는 `start`Method를 호출해서 thread를 생성하지만, `Runnable`Interface를 구현한 클래스의 경우, 새로운 Thread클래스를 만들어서, `Runnable`Interface를 구현한 클래스를 파라미터로 하는 생성자를 호출, 그 클래스에서 `start`Method를 호출해야 한다는 것이 다르다. (상단 소스참조)
+
+# 4.Thread Life Cycle
+
+## 4.1. New
+Thread Class가 new를 통해 인스턴스화 된 시점의 상태를 가리킨다.
+
+## 4.2. Runnable
+Thread Instance가 `start`Method의 호출을 통해 실행될 수 있는 상태를 가리킨다.
+
+`start`Method가 호출된다고 바로 `run`Method가 호출되는것이 아니라, scheduler에 의해서 선택되어야 `run`Method가 호출된다.
+
+## 4.3. Blocked
+실행중인 Thread가 `sleep`, `join` 혹은 CPU의 할당이 필요치 않은 입출력 연산을 할때, CPU를 다른 Thread에 양보하고 Blocked 상태가 된다. 
+
+이 상태에서는 scheduler의 선택을 받을 수 없고, Blocked의 원인이 제거되면 Runnable상태가 된다. 입출력의 경우에는 입출력의 완료, `sleep`, `join`의 경우에는 각각 Method의 반환이 이루어지면 Runnable상태가 된다.
+
+## 4.4. Dead
+`run`Method의 실행이 완료되어, `run`Method를 빠져나오면, 그 Thread는 Dead상태가 된다. 이때, 할당받은 메모리나 Thread에 관련된 정보가 모두 사라져서, 다시 Runnable상태로 돌아가지 못한다.
