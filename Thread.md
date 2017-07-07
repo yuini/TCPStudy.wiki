@@ -231,3 +231,41 @@ public void increase(){
 위의 소스코드의 경우에는 num++ 한 줄 밖에 없어 좋은 예시가 되지는 못하지만, 특정 구간만을 저런 식으로 동기화 할 수 있다.
 
 #### 5.1.2.1. lock
+lock은 '열쇠'로 이해하면 된다. JAVA의 인스턴스는 각각 하나의 열쇠를 가지고 있고, 동기화 블록에서 사용할 열쇠를 지정해 주는 것이다.
+
+한 클래스 안에서 여러 동기화 블록을 만들때, `synchronized(this)` 만 가지고 동기화 블록을 만들면, 서로 관계가 없는 블록 (동시에 호출되어도 문제가 발생하지 않는 블록)끼리도 동기화가 되어, 성능상의 문제가 발생할 수 있다.
+
+```java
+·····
+	Object key = new Object();
+	
+	private int num1=0;
+	private int num2=0;
+	
+	public void addOneNum1(){
+		synchronized(this){
+			num1++;
+		}
+	}
+	
+	public void addOneNum2(){
+		synchronized(key){
+			num2++;
+		}
+	}
+	
+	public void addTwoNum1(){
+		synchronized(this){
+			num1+=2;
+		}
+	}
+	
+	public void addTwoNum2(){
+		synchronized(key){
+			num2+=2;
+		}
+	}
+·····
+```
+
+위의 경우, `num1`과 `num2`에 각각 접근하는 메소드들 끼리 lock을 걸어주었다.
